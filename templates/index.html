@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Библиотека книг</title>
+</head>
+<body>
+    <h1>Библиотека книг</h1>
+
+    <p><a href="{{ url_for('add') }}">Добавить книгу</a></p>
+
+    {% if books %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th><th>Название</th><th>Автор</th><th>Год</th><th>Действия</th>
+        </tr>
+        {% for book in books %}
+        <tr>
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.year }}</td>
+            <td>
+                <a href="{{ url_for('edit', book_id=book.id) }}">Редактировать</a> |
+                <a href="{{ url_for('delete', book_id=book.id) }}"
+                   onclick="return confirm('Удалить книгу?')">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Список пуст. Добавьте первую книгу!</p>
+    {% endif %}
+</body>
+</html>
